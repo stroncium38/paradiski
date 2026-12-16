@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Paradiski">
+<meta name="theme-color" content="#0a2540">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Paradiski síkalauz 2027</title>
+<meta name="claude:search" content="Mobilra szabott síkalauz egy hatnapos La Plagne és Les Arcs síútra, Les Coches szállással. Napi útvonalvázlat liftekkel, kávé- és ebédszünettel, visszaúttal, vázlatos térképpel, saját naplóval, biztonsági protokollal és mindig elérhető vészhelyzet-gombbal. Olyan, mint egy egyszerű síterep-app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fc,#0b1622);--card:light-dark(#ffffff,#13233a);--ink:light-dark(#0b1a2b,#e9f1fa);--mute:light-dark(#4d5f74,#9fb2c8);--sky:#0a5cff;--deep:#0a2540;--blue:#1f6fe0;--red:#e0262b;--black:#111;--sos:#e0262b;--line:light-dark(#dbe4ee,#24364f);--warn:light-dark(#fff3d6,#3a2f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.mute{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 0;position:relative;overflow:hidden}
+header svg.peaks{position:absolute;inset:auto 0 0 0;width:100%;height:70px;opacity:.9}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top h1{font-size:30px;letter-spacing:.3px}
+.top .sub{font-size:14px;color:#9fd0ff}
+.net{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:#ffffff22;margin-left:4px}.net.off{background:#f2a900;color:#000}
+#sosBtn{background:var(--sos);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700;font-family:"Barlow Condensed";font-size:18px;min-height:44px;box-shadow:0 2px 10px #0006;flex:none}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 84px;position:relative;z-index:1}
+.days button{scroll-snap-align:start;flex:none;border:0;border-radius:12px;padding:8px 12px;background:#ffffff1f;color:#fff;min-height:44px;text-align:left;line-height:1.15}
+.days button b{display:block;font-family:"Barlow Condensed";font-size:20px}
+.days button span{font-size:12px;opacity:.85}
+.days button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.draft{background:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:-70px;position:relative;z-index:2;border:1px solid var(--line)}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1>Paradiski síkalauz</h1><div class="sub">Les Coches · 2027. január 10–15. <span id="net" class="net"></span></div></div>
+   <button id="sosBtn" aria-label="Vészhelyzet">VÉSZHELYZET</button>
+  </div>
+  <div class="days" id="days" role="tablist" aria-label="Napok"></div>
+ </div>
+ <svg class="peaks" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 48 L40 30 L70 44 L110 12 L150 40 L190 22 L230 46 L270 8 L310 38 L350 26 L400 44 L400 70Z" fill="#ffffff22"/><path d="M0 70 L0 58 L60 42 L100 56 L150 34 L200 54 L250 30 L300 52 L360 40 L400 56 L400 70Z" fill="var(--bg)"/><path d="M103 21 L110 12 L117 20 L112 18Z M263 17 L270 8 L277 16 L272 14Z" fill="#fff"/></svg>
+</header>
+
+<div class="wrap"><div class="draft"><b>VÁZLAT</b> – ideális hó- és időjárási körülményekre készült ötlet, nem végleges terv. A lift- és pályaállapotot, a zárási időket és a megállókat minden nap előző este frissítjük a Paradiski YUGE app adatai alapján.</div></div>
+
+<style>
+main .view{display:none}main .view.on{display:block}
+.hero h2{font-size:34px;margin:6px 0 2px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.kv div{background:var(--bg);border-radius:12px;padding:10px}
+.kv small{display:block;color:var(--mute);font-size:13px}
+.kv b{font-family:"Barlow Condensed";font-size:22px}
+.kv .deadline{background:var(--deep);color:#fff}.kv .deadline small{color:#9fd0ff}
+.meet li{margin:4px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.c-blue{background:var(--blue)}.c-red{background:var(--red)}.c-black{background:var(--black);outline:1px solid #888}.c-lift{background:#8a96a6}.c-stop{background:#f2a900}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-ma">
+ <div class="card hero" id="heroCard"></div>
+ <div class="card"><h3 style="font-size:22px">Találkozási pontok</h3><ol class="meet" id="meetList"></ol><p class="mute">Ha elvesztitek egymást: Biztonság fül → elszakadási protokoll.</p></div>
+</section>
+
+<style>
+.steps{list-style:none;padding:0;margin:0;position:relative}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps time{font-family:"Barlow Condensed";font-size:20px;font-weight:700}
+.steps .stop{background:light-dark(#fff8e6,#2b2410);border-radius:10px;padding:10px;border:0}
+.ret{background:var(--deep);color:#fff;border-radius:16px;padding:16px;margin:12px 0}
+.ret h3{font-size:24px;margin-bottom:6px}.ret .mute{color:#b8cde4}
+.alt{border-left:4px solid #f2a900;padding-left:10px;margin-top:10px}
+</style>
+<section class="view" id="v-utvonal">
+ <div class="card"><h2 style="font-size:28px" id="rTitle"></h2><p class="mute" id="rSector"></p>
+  <ul class="steps" id="steps"></ul>
+  <p class="mute"><span class="dot c-blue"></span>kék <span class="dot c-red"></span>piros <span class="dot c-black"></span>fekete <span class="dot c-lift"></span>lift <span class="dot c-stop"></span>megálló</p>
+ </div>
+ <div class="ret" id="retBox"></div>
+</section>
+
+<style>
+#mapBox{position:relative;height:68vh;min-height:360px;overflow:hidden;overflow:clip;border-radius:12px;background:#c9d3c4;touch-action:none;user-select:none;-webkit-user-select:none}
+#mapIn{position:absolute;left:0;top:0;transform-origin:0 0}
+#mapLab{position:absolute;inset:0;pointer-events:none;overflow:hidden;overflow:clip}
+#mapLab span{position:absolute;left:0;top:0;white-space:nowrap;font:700 15px/1.1 Barlow,sans-serif;color:#0b1a2b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+#mapLab span.lift{font-size:14px;color:#0a3fb0}
+#mapLab span.mk{width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#f2a900;border:2px solid #fff;display:grid;place-items:center;font-size:14px;text-shadow:none;box-shadow:0 1px 3px #0006}
+#mapIn img,#mapIn svg{position:absolute;left:0;top:0;display:block}
+#mapIn svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#mapIn svg text{font:600 calc(12px / var(--s,1)) Barlow,sans-serif;fill:#0b1a2b;paint-order:stroke;stroke:#fff;stroke-width:calc(3px / var(--s,1));stroke-linejoin:round}
+#mapIn svg text.lift{font-size:calc(11px / var(--s,1));fill:#0a3fb0}
+.mctl{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:2}
+.mctl button{width:44px;height:44px;border-radius:10px;border:0;background:#fffffff0;color:#0b1a2b;font-size:22px;font-weight:700;box-shadow:0 1px 4px #0004}
+.mctl button.fit{font-size:12px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:14px;margin-top:10px}
+.ln{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:12px;padding:4px;margin:8px 0}
+.seg button{border:0;border-radius:9px;min-height:40px;background:none;color:var(--ink);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0003}
+#mapBox.fs{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;height:100dvh;min-height:0;border-radius:0;z-index:20;margin:0}
+#mapBox.fs .mctl{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
+.mctl .sosm{display:none;background:#e0262b;color:#fff;font-size:13px}
+#mapBox.fs .sosm{display:block}
+.fsh{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));background:#fffffff0;border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;display:none;color:#0b1a2b}
+#mapBox.fs .fsh{display:block}
+#mapLab span.pl{font-size:13px}#mapLab span.pg{color:#13802f}#mapLab span.pb{color:#1659c7}#mapLab span.pr{color:#c81e23}#mapLab span.pk{color:#000}#mapLab span.po{color:#b35f00}
+#mapLab span.me{width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#0a84ff;border:3px solid #fff;box-shadow:0 0 0 6px #0a84ff44,0 1px 4px #0008}
+.mctl button.on{background:#0a84ff;color:#fff}
+#mapLab span.al{font-size:13px;color:#2a2f36;font-weight:700}
+#mapMsg{position:absolute;inset:0;display:grid;place-items:center;color:#0b1a2b;font-weight:600}
+</style>
+<section class="view" id="v-terkep">
+ <div class="card">
+  <h2 style="font-size:28px">Térkép – <span id="mTitle"></span></h2>
+  <div class="seg" role="group" aria-label="Térkép nézet"><button id="mRoute" aria-pressed="true">Mai útvonal</button><button id="mAll" aria-pressed="false">Összes pálya</button></div>
+  <p class="mute">Húzd egy ujjal, nagyíts két ujjal vagy a + gombbal. A ⛶ gomb teljes képernyőre vált.</p>
+  <div id="mapBox"><div id="mapMsg">Térkép betöltése…</div><div id="mapIn"><img id="mapImg" alt="Domborzati térkép" draggable="false"><svg id="mapSvg"></svg></div><div id="mapLab"></div>
+   <div class="mctl"><button id="zIn" aria-label="Nagyítás">+</button><button id="zOut" aria-label="Kicsinyítés">−</button><button id="zFit" class="fit" aria-label="Mai útvonal">Mai</button><button id="zMe" aria-label="Hol vagyok" title="Hol vagyok">◎</button><button id="zFs" aria-label="Teljes képernyő">⛶</button><button id="zSos" class="sosm" aria-label="Vészhelyzet">SOS</button></div><div id="fsHint" class="fsh"></div></div>
+  <div class="legend"><span><span class="ln" style="background:#1b9e3e"></span>zöld</span><span><span class="ln" style="background:#1f6fe0"></span>kék</span><span><span class="ln" style="background:#e0262b"></span>piros</span><span><span class="ln" style="background:#111"></span>fekete</span><span><span class="ln" style="background:#555;height:2px"></span>lift</span><span><span class="ln" style="background:#0a5cff;height:6px"></span>mai lift</span><span><span class="ln" style="background:repeating-linear-gradient(90deg,#0a5cff 0 5px,transparent 5px 9px)"></span>mai lesiklás iránya</span><span><span class="dot c-stop"></span>kávé/ebéd</span></div>
+  <p class="mute">A pályák és liftek: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap közreműködők</a> (ODbL). Domborzat: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">AWS Terrain Tiles</a> (SRTM és más nyílt források) – 2026. december 16-i állapot. Nem hivatalos pályatérkép, élő állapotot nem mutat; a lesiklások szaggatott vonala csak irány, nem pontos pálya. A hivatalos térkép a Paradiski YUGE appban van.</p>
+ </div>
+</section>
+
+<style>
+.form{display:grid;gap:10px}
+.form label{font-weight:600;font-size:14px}
+.form input,.form textarea,.form select{width:100%;font:16px Barlow,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;background:var(--sky);color:#fff;font-weight:600}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.log{list-style:none;padding:0}.log li{border-bottom:1px solid var(--line);padding:10px 0}
+.log .del{float:right;background:none;border:0;color:var(--mute);min-height:44px;min-width:44px}
+</style>
+<section class="view" id="v-naplo">
+ <div class="card">
+  <h2 style="font-size:28px">Saját napló</h2>
+  <p class="mute">Csak ezen a telefonon tárolódik, a másik síelő nem látja. Amit ide írsz, az a ténylegesen lesíelt rész – a terv külön van.</p>
+  <form class="form" id="logForm">
+   <div><label for="lDay">Nap</label><select id="lDay"></select></div>
+   <div><label for="lWhere">Hol jártunk (szektor, liftek, pályák)</label><textarea id="lWhere" rows="3"></textarea></div>
+   <div><label for="lKm">Táv (km, ha tudod)</label><input id="lKm" inputmode="decimal"></div>
+   <div><label for="lAgain">Ide visszamennék / megjegyzés</label><input id="lAgain"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">Mentés</button><button class="btn ghost" type="button" id="copyLog">Napló másolása</button></div>
+   <p class="mute" id="logMsg" aria-live="polite"></p>
+  </form>
+  <ul class="log" id="logList"></ul>
+ </div>
+</section>
+
+<style>
+.proto ol{padding-left:20px}.proto li{margin:6px 0}
+.no{background:light-dark(#fdecec,#3a1416);border-radius:12px;padding:12px}
+.no li{margin:4px 0}
+</style>
+<section class="view" id="v-biztonsag">
+ <div class="card proto">
+  <h2 style="font-size:28px">Ha elvesztitek egymást</h2>
+  <ol>
+   <li>Állj meg biztonságosan a pálya szélén, jól látható helyen – ne bukkanó alatt, ne szűk szakaszon.</li>
+   <li>Hívd, aztán írj SMS-t. Ha nincs válasz, várj ott kb. 10 percet.</li>
+   <li>Menj az <b>elsődleges találkozási ponthoz</b> – csak ismert, jelölt pályán, a tervezett útvonalon –, és várj az egyeztetett időpontig.</li>
+   <li>Ha nem jön, tovább a <b>másodlagos ponthoz</b>, majd a <b>végső ponthoz</b> (Les Coches, szállás), a visszaút határidejét tartva.</li>
+   <li>Szólj a liftkezelőnek vagy a pályamentőknek: ki hiányzik, milyen a kabátja, sisakja, hol láttátok egymást utoljára.</li>
+   <li>Ha a végső határidőre sincs meg, vagy sérülés, baleset gyanúja van: azonnal hívd a síterep pályamentőit vagy a 112-t.</li>
+  </ol>
+  <p><b>Térerő nélkül is ez a rend:</b> a fix pontok és időpontok számítanak, nem a telefon. A megbeszélt időben indulj a következő pontra, és ha továbbmész, hagyj üzenetet a liftkezelőnél.</p>
+  <div class="no"><b>Tilos:</b><ul><li>találomra tovább síelni abban a reményben, hogy összefuttok;</li><li>a másikat ismeretlen, lezárt vagy pályán kívüli útvonalon keresni;</li><li>a visszaút vonalától távol, egyedül várni lift zárás után;</li><li>a keresés miatt kihagyni a határidőt a pályamentők értesítése helyett.</li></ul></div>
+ </div>
+ <div class="card"><h3 style="font-size:22px">Minden reggel</h3><ul><li>Feltöltött telefon, belső zsebben; powerbank.</li><li>Mindketten ismeritek a napi találkozási pontokat és időpontokat.</li><li>A segélyhívó számok a névjegyek között és papíron is a kabátzsebben.</li></ul></div>
+</section>
+</main>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{border:0;background:none;color:var(--mute);padding:8px 2px;min-height:56px;font-size:12px;font-weight:600;display:grid;justify-items:center;gap:2px}
+nav.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{color:var(--sky)}
+</style>
+<nav class="tabs" id="tabs" aria-label="Fülek">
+ <button data-v="ma"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>Kezdőlap</button>
+ <button data-v="utvonal"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg>Útvonal</button>
+ <button data-v="terkep"><svg viewBox="0 0 24 24"><path d="M3 20l6-14 4 8 3-5 5 11z"/></svg>Térkép</button>
+ <button data-v="naplo"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg>Napló</button>
+ <button data-v="biztonsag"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Biztonság</button>
+</nav>
+
+<style>
+#sos{position:fixed;inset:0;background:#7a0d10;color:#fff;z-index:30;overflow-y:auto;display:none;padding:calc(16px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
+#sos.on{display:block}
+#sos h2{font-size:40px}
+.call{display:block;background:#fff;color:#7a0d10;text-decoration:none;border-radius:14px;padding:12px 14px;margin:10px 0}
+.call small{display:block;font-weight:600;color:#a33}
+.call b{font-family:"Barlow Condensed";font-size:30px}
+.sosbox{background:#ffffff18;border-radius:14px;padding:12px 14px;margin:10px 0}
+.sosbox li{margin:4px 0}
+#sosClose{background:#fff;color:#7a0d10;border:0;border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px}
+</style>
+<div id="sos" role="dialog" aria-modal="true" aria-labelledby="sosT">
+ <div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="sosT">VÉSZHELYZET</h2><button id="sosClose">Bezár</button></div>
+  <p id="sosSector" style="font-size:18px"></p>
+  <a class="call" href="tel:+33479096760"><small>La Plagne pályamentők (Les Coches, Montchavin is)</small><b>04 79 09 67 60</b><br><span style="font-size:14px">külföldi telefonról: +33 4 79 09 67 60</span></a>
+  <a class="call" href="tel:+33479078566"><small>Les Arcs / Peisey-Vallandry pályamentők</small><b>+33 4 79 07 85 66</b></a>
+  <a class="call" href="tel:112"><small>Európai segélyhívó</small><b>112</b></a>
+  <p style="font-size:14px">Ha a hívás gomb nem indul, tárcsázd kézzel a fenti számot.</p>
+  <div class="sosbox"><b>Ezt mondd be:</b><ul><li>síterep (La Plagne vagy Les Arcs) és a legközelebbi falu, liftkörnyék;</li><li>a pálya neve, színe és a <b>legközelebbi pályajelző száma</b>;</li><li>a legközelebbi lift neve, ha látod, az oszlop száma;</li><li>GPS-koordináták (lásd lent);</li><li>hány ember, milyen sérülés, és egy visszahívható szám.</li></ul></div>
+  <div class="sosbox"><b>Helyzetem (GPS):</b><br><button id="gpsBtn" style="margin:8px 0;background:#fff;color:#7a0d10;border:0;border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px">Helyzetem lekérése</button>
+ <div id="gpsOut" aria-live="polite" style="font-size:18px">Még nincs lekérve.</div>
+ <button id="gpsCopy" style="display:none;margin-top:8px;background:#ffffff33;color:#fff;border:1px solid #fff8;border-radius:12px;padding:8px 14px;min-height:44px">Koordináta másolása</button>
+ <p style="font-size:14px;margin:8px 0 0">A GPS mobiladat nélkül is működik, csak az első helymeghatározás tarthat tovább. Ha nem sikerül: az iPhone <b>Iránytű</b> appjának alján is ott a koordináta.</p></div>
+  <div class="sosbox"><b>Térerő:</b> a hívás nem garantált. A 112 néha másik szolgáltató hálózatán is átmegy, de ha egyáltalán nincs térerő, hívni sem lehet. Ilyenkor menj olyan helyre, ahol van jel, vagy a legközelebbi liftállomáshoz, és kérj segítséget a személyzettől, más síelőktől. Az SMS néha átmegy, amikor a hívás nem – próbáld, de ne számíts rá biztosan.</div>
+  <div class="sosbox" id="sosMeet"></div>
+  <p style="font-size:13px;opacity:.85">A számokat 2026. december 16-án hivatalos síterepi forrásokban ellenőriztük. Utazás előtt erősítsétek meg a Paradiski YUGE appban.</p>
+ </div>
+</div>
+
+<script>
+{
+const N={
+ coches:[296,278,'Les Coches','b'],montch:[340,322,'Montchavin','b'],pb:[244,242,'Pierres Blanches','b'],dosrond:[214,206,'Dos Rond'],
+ ve1:[322,240,''],ve2:[378,212,''],peisey:[384,196,'Plan-Peisey'],vall:[356,160,'Vallandry'],
+ derby:[318,130,'Derby'],a1800:[296,88,'Arc 1800'],a1600:[230,70,'Arc 1600'],transarc:[356,106,'Transarc köz.'],
+ chal:[372,64,'Col de la Chal'],a1950:[316,36,'Arc 1950'],a2000:[388,20,'Arc 2000','b'],
+ bellecote:[198,298,'Plagne Bellecôte','b'],belle:[184,342,'Belle Plagne'],forcle:[150,370,'Col de Forcle'],mio:[132,410,'Roche de Mio'],
+ glacier:[168,452,'Glacier'],centre:[98,300,'Plagne Centre'],aime:[60,250,'Aime 2000'],rochette:[70,338,'Grande Rochette'],
+ champagny:[96,486,'Champagny']
+};
+const D=[
+ {id:'d1',d:'Jan. 10.',w:'vasárnap',t:'Bemelegítés Les Coches körül',sec:'La Plagne · Montchavin-Les Coches',
+  hero:'Lassú indulás a saját oldalon: liftek, pályák, találkozási pontok megismerése.',
+  coffee:'10:30 · Les Coches környéki snack, a Pierres Blanches lift alja felé',lunch:'13:15 · vissza Les Coches-ba, egyszerű snackbár',
+  meet:[['Elsődleges','Pierres Blanches ülőlift (TSD6) alsó állomása','11:00'],['Másodlagos','Les Coches, a lift- és pályacsomópont','13:00'],['Végső','Résidence Le Backgammon, Les Coches','16:30']],
+  steps:[['09:30','Indulás Les Coches-ból, első kör a helyi kék pályákon','blue'],['10:00','Pierres Blanches ülőlift (TSD6), a helyi erdei pályák','lift'],['10:30','Kávé','stop'],['11:00','Bijolin ülőlift környéke, a Dos Rond felé – piros pályák friss lábbal','red'],['12:00','Le a Mont Blanc kéken (a szektor leghosszabb kékje) Montchavin felé','blue'],['13:15','Ebéd','stop'],['14:15','Laza délután a Les Coches feletti kékeken','blue'],['15:30','A protokoll közös átvétele: hol vannak a pontok, mi a rend','stop']],
+  dl:'16:00',ret:'Saját oldal, nincs átkelés: kéken vissza Les Coches-ba.',alt:'Ha egy lift áll: a Montchavin ülőlift és a Coches-i felvonók felől is vissza lehet jutni – a YUGE-ban ellenőrizni.',
+  path:['coches','pb','dosrond','pb','montch','coches']},
+ {id:'d2',d:'Jan. 11.',w:'hétfő',t:'La Plagne: Bellecôte és Roche de Mio',sec:'La Plagne',
+  hero:'Át a magas La Plagne-i részekre, délelőtt a Roche de Mio, délután könnyülő út haza.',
+  coffee:'10:45 · Plagne Bellecôte, a lifttér közelében',lunch:'13:15 · Belle Plagne vagy Plagne Bellecôte, önkiszolgáló / snack',
+  meet:[['Elsődleges','Plagne Bellecôte, a Roche de Mio kabinos lift alsó állomása','11:00'],['Másodlagos','Arpette ülőlift alsó állomása (Bellecôte, Montchavin-Les Coches felé)','14:45'],['Végső','Résidence Le Backgammon, Les Coches','16:30']],
+  steps:[['09:30','Les Coches → Pierres Blanches ülőlift','lift'],['10:00','Crozats vagy Salla ülőlift a magas rész felé','lift'],['10:20','Kék/piros pályákon le Plagne Bellecôte-ba','blue'],['10:45','Kávé','stop'],['11:15','Roche de Mio kabinos lift (Bellecôte → Col de Forcle → Roche de Mio)','lift'],['11:45','A Roche de Mio alatti hosszú piros pályák, friss lábbal','red'],['13:15','Ebéd','stop'],['14:15','Rövidebb kékek Belle Plagne körül','blue'],['14:45','Arpette ülőlift → vissza a Montchavin-Les Coches oldalra','lift'],['15:15','Le kéken Les Coches-ba','blue']],
+  dl:'14:45',ret:'Plagne Bellecôte-ról legkésőbb 14:45-kor az Arpette ülőlifttel, onnan kéken le Les Coches-ba.',alt:'Ha az Arpette áll: a Crozats / Salla tengely felől a Pierres Blanches környékére, onnan le – zárási időket a YUGE-ban ellenőrizni.',
+  path:['coches','pb','dosrond','bellecote','forcle','mio','belle','bellecote','dosrond','pb','coches']},
+ {id:'d3',d:'Jan. 12.',w:'kedd',t:'Les Arcs: Peisey-Vallandry és Arc 1800',sec:'Les Arcs (átkelés a Vanoise Expresszel)',
+  hero:'Első Les Arcs-i nap: Vanoise Express, Peisey-Vallandry és Arc 1800, korai visszaúttal.',
+  coffee:'10:30 · Plan-Peisey vagy Vallandry, a lift közelében',lunch:'13:00 · Arc 1800, egyszerű snack a pályák alján',
+  meet:[['Elsődleges','Vanoise Express állomás, Plan-Peisey oldal','15:15'],['Másodlagos','Vanoise Express állomás, Montchavin-Les Coches oldal','15:45'],['Végső','Résidence Le Backgammon, Les Coches','16:30']],
+  steps:[['09:20','Les Coches → le a Vanoise Express La Plagne-i állomásához','blue'],['09:40','Vanoise Express át Plan-Peisey-be','lift'],['10:00','Peisey ülőlift, utána kék/piros pályák Vallandry felé','red'],['10:30','Kávé','stop'],['11:00','Derby ülőlift → átsíelés Arc 1800 felé','lift'],['11:30','Arc 1800 feletti pályák: Vagère, Carreley, Villards liftek','red'],['13:00','Ebéd','stop'],['14:00','Transarc 1 a középállomásig → Derby ülőlift','lift'],['14:30','Peisey-Vallandry felett kéken, lassan le Plan-Peisey-be','blue'],['15:15','Vanoise Express vissza','lift']],
+  dl:'15:15',ret:'Plan-Peisey-ből a Vanoise Expresszel legkésőbb 15:15-kor. Az előző szezonban január közepéig 9:00–16:20 volt a nyitvatartás – a 2027-es időt ellenőrizni kell.',alt:'Ha a Derby áll: Charmettoger ülőlift tetejéről is elérhető Peisey-Vallandry. Ha a Vanoise Express áll: ne keljetek át, maradjatok a La Plagne-i oldalon.',
+  path:['coches','ve1','ve2','peisey','vall','derby','a1800','transarc','derby','peisey','ve2','ve1','coches']},
+ {id:'d4',d:'Jan. 13.',w:'szerda',t:'Nagy Les Arcs-i nap: Arc 2000 felé',sec:'Les Arcs (átkelés a Vanoise Expresszel)',
+  hero:'A Les Arcs-i magas rész: Transarc a Col de la Chal felé, Arc 1950 és Arc 2000 – csak ha minden visszafelé vezető lift jár.',
+  coffee:'10:45 · a Transarc középállomás környéke',lunch:'13:00 · Arc 1950 / Arc 2000, snack vagy önkiszolgáló',
+  meet:[['Elsődleges','Transarc kabinos lift középállomása','12:00'],['Másodlagos','Vanoise Express állomás, Plan-Peisey oldal','15:15'],['Végső','Résidence Le Backgammon, Les Coches','16:30']],
+  steps:[['09:20','Les Coches → Vanoise Express','lift'],['09:40','Peisey ülőlift → Derby ülőlift','lift'],['10:15','Transarc 1 és 2 a Col de la Chal felé','lift'],['10:45','Kávé','stop'],['11:00','Hosszú piros pályák Arc 2000 felé, friss lábbal','red'],['12:00','Arcabulle környéke, Arc 1950 / 2000','red'],['13:00','Ebéd','stop'],['13:45','Már visszafelé: Transarc a Col de la Chal-ra, le a középállomás felé','lift'],['14:15','Derby ülőlift → kéken Plan-Peisey-be','blue'],['15:15','Vanoise Express vissza','lift']],
+  dl:'13:45',ret:'Arc 2000-ből legkésőbb 13:45-kor fordulni; a Vanoise Express Plan-Peisey-ben legkésőbb 15:15-kor. Ez a leghosszabb visszaút a héten.',alt:'Ha a Transarc 2 áll vagy késésben vagytok: nem megyünk Arc 2000-be, a nap Arc 1800 / Peisey-Vallandry körül marad.',
+  path:['coches','ve1','ve2','peisey','derby','transarc','chal','a2000','a1950','chal','transarc','derby','peisey','ve2','ve1','coches']},
+ {id:'d5',d:'Jan. 14.',w:'csütörtök',t:'La Plagne nyugati része: Plagne Centre, Aime 2000',sec:'La Plagne',
+  hero:'A La Plagne-i rész távolabbi fele: Plagne Centre, Aime 2000, Grande Rochette – korán fordulunk haza.',
+  coffee:'10:45 · Plagne Centre, a pályák alján',lunch:'13:00 · Plagne Centre vagy Aime 2000, snack',
+  meet:[['Elsődleges','Plagne Centre, a központi lifttér','11:00'],['Másodlagos','Plagne Bellecôte, az Arpette ülőlift alsó állomása','14:45'],['Végső','Résidence Le Backgammon, Les Coches','16:30']],
+  steps:[['09:30','Les Coches → Pierres Blanches → Crozats','lift'],['10:15','Plagne Bellecôte, onnan Plagne Centre felé (útvonal a YUGE-ban)','blue'],['10:45','Kávé','stop'],['11:15','Colorado ülőlift → Grande Rochette, piros pályák','red'],['12:15','Aime 2000 körüli pályák','red'],['13:00','Ebéd','stop'],['13:45','Vissza Plagne Centre → Plagne Bellecôte felé','blue'],['14:45','Arpette ülőlift → Les Coches oldal','lift'],['15:15','Le kéken Les Coches-ba','blue']],
+  dl:'13:45',ret:'Plagne Centre-ből legkésőbb 13:45-kor indulni Bellecôte felé, az Arpette ülőlift legkésőbb 14:45-kor.',alt:'Ha késésben vagytok, Aime 2000 kimarad. Ha az Arpette áll: Crozats / Salla tengely – a YUGE-ban ellenőrizni.',
+  path:['coches','pb','dosrond','bellecote','centre','rochette','aime','centre','bellecote','dosrond','pb','coches']},
+ {id:'d6',d:'Jan. 15.',w:'péntek',t:'Rugalmas utolsó nap',sec:'La Plagne · Montchavin-Les Coches (+ ha jó: Peisey-Vallandry)',
+  hero:'A kedvencek ismétlése közel a szálláshoz, korai befejezés, nincs késői átkelés.',
+  coffee:'10:30 · Les Coches vagy Plan-Peisey',lunch:'13:00 · Les Coches, snack',
+  meet:[['Elsődleges','Pierres Blanches ülőlift alsó állomása','11:00'],['Másodlagos','Vanoise Express állomás, Montchavin-Les Coches oldal (ha átmentetek)','12:30'],['Végső','Résidence Le Backgammon, Les Coches','15:30']],
+  steps:[['09:30','Ami a naplóban „ide visszamennék” – a legközelebbi kedvencek','red'],['10:30','Kávé','stop'],['11:00','Ha jó az idő: Vanoise Express, egy kör Peisey-Vallandry-ben','lift'],['12:30','Visszaérkezés a La Plagne-i oldalra','lift'],['13:00','Ebéd','stop'],['14:00','Egy-két laza kék, aztán vége','blue']],
+  dl:'12:15',ret:'Ha átmentek Les Arcs-ba: legkésőbb 12:15-kor Vanoise Express vissza. A nap 15:00 körül zárul.',alt:'Ha bármi bizonytalan: ma nincs átkelés, csak a Les Coches-i oldal.',
+  path:['coches','pb','ve1','ve2','peisey','ve2','ve1','coches']}
+];
+const L={blue:'c-blue',red:'c-red',black:'c-black',lift:'c-lift',stop:'c-stop'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const $=i=>document.getElementById(i);
+const now=new Date();let cur=st.get('pdx-day',0);
+if(now.getFullYear()===2027&&now.getMonth()===0&&now.getDate()>=10&&now.getDate()<=15)cur=now.getDate()-10;
+if(!(cur>=0&&cur<6))cur=0;
+const sector=d=>d.sec.includes('Les Arcs')?'Ma Les Arcs-i oldalon is síeltek – mindkét pályamentő szám érvényes lehet.':'Ma La Plagne-i oldalon vagytok (Les Coches, Montchavin is ide tartozik).';
+
+function days(){$('days').innerHTML=D.map((d,i)=>`<button role="tab" aria-pressed="${i===cur}" data-i="${i}"><b>${d.d}</b><span>${d.w}</span></button>`).join('')}
+function render(){
+ const d=D[cur];days();
+ $('heroCard').innerHTML=`<span class="tag">${esc(d.sec)}</span><h2>${esc(d.t)}</h2><p>${esc(d.hero)}</p>
+ <div class="kv"><div><small>Indulás</small><b>09:30</b></div><div class="deadline"><small>Visszaút legkésőbb</small><b>${d.dl}</b></div>
+ <div><small>Kávé</small><b>${esc(d.coffee.split(' · ')[0])}</b><br><span class="mute">${esc(d.coffee.split(' · ')[1])}</span></div>
+ <div><small>Ebéd</small><b>${esc(d.lunch.split(' · ')[0])}</b><br><span class="mute">${esc(d.lunch.split(' · ')[1])}</span></div></div>
+ <p class="mute" style="margin-top:12px">Táv: nincs mérve – a végleges útvonalnál becsüljük meg. Fekete pálya a vázlatban: nincs.</p>`;
+ $('meetList').innerHTML=d.meet.map(m=>`<li><b>${m[0]}</b> – ${esc(m[1])} <span class="tag">${m[2]}</span></li>`).join('');
+ $('rTitle').textContent=d.d+' '+d.w+' – '+d.t;$('rSector').textContent=d.sec;
+ $('steps').innerHTML=d.steps.map(s=>`<li class="${s[2]==='stop'?'stop':''}"><time>${s[0]}</time><div><span class="dot ${L[s[2]]}"></span>${esc(s[1]==='Kávé'?'Kávé – '+d.coffee.split(' · ')[1]:s[1]==='Ebéd'?'Ebéd – '+d.lunch.split(' · ')[1]:s[1])}</div></li>`).join('');
+ $('retBox').innerHTML=`<h3>Visszaút Les Coches-ba</h3><p><b>Legkésőbb ${d.dl}</b> – ${esc(d.ret)}</p><div class="alt"><b>Tartalék terv:</b> ${esc(d.alt)}</div><p class="mute">Taxi nem tartalék. Ha a visszautat nem lehet ellenőrizni, nincs átkelés.</p>`;
+ $('mTitle').textContent=d.d+' '+d.w;map(d);
+ $('sosSector').textContent=sector(d);
+ $('sosMeet').innerHTML=`<b>Mai találkozási pontok (${esc(d.d)}):</b><ul>${d.meet.map(m=>`<li>${m[0]}: ${esc(m[1])} – ${m[2]}</li>`).join('')}</ul><b>Visszaút legkésőbb: ${d.dl}</b>`;
+ $('lDay').value=cur;
+}
+let MD=null,mv={s:1,x:0,y:0};const box=$('mapBox'),inn=$('mapIn');
+let LB=[],SW=[],mode='route',raf=0;
+function bound(){if(!MD)return;const W=box.clientWidth,H=box.clientHeight;if(!W)return;mv.s=clampS(mv.s);const w=MD.w*mv.s,h=MD.h*mv.s;mv.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,mv.x));mv.y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,mv.y))}
+function apply(){bound();if(box.scrollLeft||box.scrollTop){box.scrollLeft=0;box.scrollTop=0}inn.style.transform=`translate(${mv.x}px,${mv.y}px) scale(${mv.s})`;SW.forEach(([el,w,dd])=>{el.setAttribute('stroke-width',(w/mv.s).toFixed(2));if(dd)el.setAttribute('stroke-dasharray',dd.map(v=>(v/mv.s).toFixed(2)).join(' '))});if(!raf)raf=requestAnimationFrame(place)}
+function place(){raf=0;const W=box.clientWidth,H=box.clientHeight,taken=[];
+ for(const it of LB){const[el,x,y,dx,dy,min,pri,wd]=it;const sx=x*mv.s+mv.x+dx,sy=y*mv.s+mv.y+dy;
+  let ok=mv.s>=min&&sx>-150&&sx<W+20&&sy>-20&&sy<H+20;
+  if(ok){const r=[sx,sy,sx+wd,sy+17];if(pri!==2)ok=!taken.some(t=>r[0]<t[2]&&r[2]>t[0]&&r[1]<t[3]&&r[3]>t[1]);if(ok)taken.push(r)}
+  el.style.display=ok?'':'none';if(ok)el.style.transform=`translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)`}}
+function clampS(s){const mn=Math.min(box.clientWidth/MD.w,box.clientHeight/MD.h);return Math.max(mn,Math.min(5,s))}
+function zoomAt(f,cx,cy){const s2=clampS(mv.s*f);mv.x=cx-(cx-mv.x)*s2/mv.s;mv.y=cy-(cy-mv.y)*s2/mv.s;mv.s=s2;apply()}
+function fit(id){if(!MD||!box.clientWidth)return;let x0,x1,y0,y1;
+ if(mode==='all'){x0=0;y0=0;x1=MD.w;y1=MD.h}else{const r=MD.routes[id];let xs=[],ys=[];r.segs.forEach(g=>g[1].replace(/[ML]/g,' ').trim().split(/\s+/).forEach(q=>{const[a,b]=q.split(',');xs.push(+a);ys.push(+b)}));x0=Math.min(...xs)-60;x1=Math.max(...xs)+60;y0=Math.min(...ys)-60;y1=Math.max(...ys)+60}
+ mv.s=clampS(Math.min(box.clientWidth/(x1-x0),box.clientHeight/(y1-y0)));mv.x=(box.clientWidth-(x0+x1)*mv.s)/2;mv.y=(box.clientHeight-(y0+y1)*mv.s)/2;apply()}
+function map(d){
+ if(!MD)return;const r=MD.routes[d.id],svg=$('mapSvg'),all=mode==='all';
+ const pc={g:'#1b9e3e',b:'#1f6fe0',r:'#e0262b',k:'#111',o:'#f28c00'};
+ svg.setAttribute('viewBox',`0 0 ${MD.w} ${MD.h}`);svg.setAttribute('width',MD.w);svg.setAttribute('height',MD.h);
+ svg.innerHTML=Object.entries(MD.pistes).map(([k,v])=>`<path d="${v}" stroke="${pc[k]}" stroke-width="${all?2.2:1.6}" data-w="${all?2.2:1.6}" ${k==='o'?'stroke-dasharray="4 3" data-d="4 3"':''} opacity="${all?.95:.8}"/>`).join('')
+ +`<path d="${MD.lifts}" stroke="#fff" stroke-width="3.2" data-w="3.2"/><path d="${MD.lifts}" stroke="#333" stroke-width="1.5" data-w="1.5"/>`
+ +(all?'':r.segs.map(g=>g[0]==='l'?`<path d="${g[1]}" stroke="#fff" stroke-width="9" data-w="9"/><path d="${g[1]}" stroke="#0a5cff" stroke-width="6" data-w="6"/>`:`<path d="${g[1]}" stroke="#0a5cff" stroke-width="3.5" data-w="3.5" stroke-dasharray="2 7" data-d="2 7"/>`).join(''))
+ +MD.places.map(p=>`<circle cx="${p[1]}" cy="${p[2]}" r="${p[0]==='Les Coches'?7:4}" fill="${p[0]==='Les Coches'?'#16a34a':'#0b1a2b'}" stroke="#fff" stroke-width="2" data-w="2"/>`).join('');
+ SW=[...svg.querySelectorAll('[data-w]')].map(el=>[el,+el.dataset.w,el.dataset.d?el.dataset.d.split(' ').map(Number):null]);
+ const lab=$('mapLab');
+ // [class,text,x,y,dx,dy,minScale,priority]
+ let items=MD.places.map(p=>['',p[0],p[1],p[2],8,-20,0,p[0]==='Les Coches'?2:1]).sort((a,b)=>b[7]-a[7]);
+ if(all)items=items.concat(MD.ll.map(l=>['al',l[0],l[1],l[2],4,-8,0.45,0]),MD.pl.map(l=>['pl p'+l[1],l[0],l[2],l[3],4,-8,0.9,0]));
+ else items=items.concat(r.labels.map(l=>['lift',l[0],l[1],l[2],8,-8,0,1]),[['mk','K',r.coffee[0],r.coffee[1],-14,14,0,2],['mk','E',r.lunch[0],r.lunch[1],14,14,0,2]]);
+ lab.innerHTML=items.map(i=>`<span class="${i[0]}">${esc(i[1])}</span>`).join('');
+ LB=[...lab.children].map((el,k)=>{const i=items[k];return[el,i[2],i[3],i[4],i[5],i[6],i[7],i[0]==='mk'?28:i[1].length*7.6+6]});
+ $('fsHint').textContent=all?'Összes pálya':(d.d+' '+d.w);
+ fit(d.id);
+}
+fetch('map.json').then(r=>r.json()).then(j=>{MD=j;const img=$('mapImg');img.onload=()=>{$('mapMsg').remove();map(D[cur])};img.width=j.w;img.height=j.h;img.src='terrain.jpg'}).catch(()=>{$('mapMsg').textContent='A térkép most nem töltődött be. Próbáld újra térerővel.'});
+const pts=new Map();let pinch=null;
+box.addEventListener('pointerdown',e=>{if(e.target.closest('.mctl'))return;box.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])});
+box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!MD)return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);const rc=box.getBoundingClientRect();
+ if(pts.size===2){const[a,b]=[...pts.values()];const dd=Math.hypot(a[0]-b[0],a[1]-b[1]),cx=(a[0]+b[0])/2-rc.left,cy=(a[1]+b[1])/2-rc.top;if(pinch){zoomAt(dd/pinch.d,cx,cy);mv.x+=cx-pinch.cx;mv.y+=cy-pinch.cy;apply()}pinch={d:dd,cx,cy}}
+ else if(pts.size===1){mv.x+=e.clientX-prev[0];mv.y+=e.clientY-prev[1];apply()}});
+const up=e=>{pts.delete(e.pointerId);pinch=null};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+box.addEventListener('wheel',e=>{if(!MD)return;e.preventDefault();const rc=box.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-rc.left,e.clientY-rc.top)},{passive:false});
+$('zIn').onclick=()=>MD&&zoomAt(1.4,box.clientWidth/2,box.clientHeight/2);$('zOut').onclick=()=>MD&&zoomAt(1/1.4,box.clientWidth/2,box.clientHeight/2);$('zFit').onclick=()=>fit(D[cur].id);
+function setMode(m){mode=m;$('mRoute').setAttribute('aria-pressed',m==='route');$('mAll').setAttribute('aria-pressed',m==='all');$('zFit').textContent=m==='all'?'Egész':'Mai';map(D[cur])}
+$('mRoute').onclick=()=>setMode('route');$('mAll').onclick=()=>setMode('all');
+function fsToggle(on){box.classList.toggle('fs',on);document.documentElement.style.overflow=document.body.style.overflow=on?'hidden':'';$('zFs').textContent=on?'✕':'⛶';$('zFs').setAttribute('aria-label',on?'Kilépés a teljes képernyőből':'Teljes képernyő');scrollTo(0,0);refit()}
+function refit(){if(!MD)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{fit(D[cur].id);if(me)showMe()}))}
+$('zFs').onclick=()=>fsToggle(!box.classList.contains('fs'));
+$('zSos').onclick=()=>{openSos()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('fs')&&!$('sos').classList.contains('on'))fsToggle(false)});
+box.addEventListener('scroll',()=>{box.scrollLeft=0;box.scrollTop=0});addEventListener('resize',refit);addEventListener('orientationchange',refit);
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;st.set('pdx-day',cur);render()});
+const views=['ma','utvonal','terkep','naplo','biztonsag'];
+function show(v){if(!views.includes(v))v='ma';if(v==='terkep')requestAnimationFrame(()=>MD&&fit(D[cur].id));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});scrollTo(0,0)}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.v;show(b.dataset.v)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='vesz')openSos();else show(h)});
+function openSos(){$('sos').classList.add('on');$('sosClose').focus()}
+$('sosBtn').addEventListener('click',openSos);
+$('sosClose').addEventListener('click',()=>{$('sos').classList.remove('on');if(location.hash==='#vesz')location.hash='ma'});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('sos').classList.remove('on')});
+$('lDay').innerHTML=D.map((d,i)=>`<option value="${i}">${d.d} ${d.w}</option>`).join('');
+function logs(){const a=st.get('pdx-log',[]);$('logList').innerHTML=a.length?a.map((x,i)=>`<li><button class="del" data-i="${i}" aria-label="Törlés">✕</button><b>${esc(D[x.day]?D[x.day].d+' '+D[x.day].w:'')}</b>${x.km?` · ${esc(x.km)} km`:''}<br>${esc(x.where)}${x.again?`<br><span class="mute">Vissza: ${esc(x.again)}</span>`:''}</li>`).join(''):'<li class="mute">Még nincs bejegyzés.</li>';return a}
+$('logForm').addEventListener('submit',e=>{e.preventDefault();const a=st.get('pdx-log',[]);const x={day:+$('lDay').value,where:$('lWhere').value.trim(),km:$('lKm').value.trim(),again:$('lAgain').value.trim(),at:Date.now()};if(!x.where){$('logMsg').textContent='Írd be, hol jártatok.';return}a.push(x);$('logMsg').textContent=st.set('pdx-log',a)?'Elmentve ezen a telefonon.':'Ez a böngésző nem engedi a mentést – használd a „Napló másolása” gombot.';['lWhere','lKm','lAgain'].forEach(i=>$(i).value='');logs()});
+$('logList').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;const a=st.get('pdx-log',[]);a.splice(+b.dataset.i,1);st.set('pdx-log',a);logs()});
+$('copyLog').addEventListener('click',async()=>{const a=st.get('pdx-log',[]);const t=a.map(x=>`${D[x.day]?.d} ${D[x.day]?.w}: ${x.where}${x.km?' ('+x.km+' km)':''}${x.again?' | Vissza: '+x.again:''}`).join('\n')||'Üres napló';try{await navigator.clipboard.writeText(t);$('logMsg').textContent='Kimásolva – beillesztheted üzenetbe vagy jegyzetbe.'}catch(err){$('logMsg').textContent='A másolás itt nem engedélyezett.'}});
+
+const toPx=(lat,lon)=>{const g=MD.geo,n=2**g.z,x=(lon+180)/360*n,y=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n;return[(x-g.x0)*256,(y-g.y0)*256]};
+let watch=null,me=null,meEl=null,follow=false;
+function showMe(){if(!MD||!me)return;const[x,y]=toPx(me.lat,me.lon);const inside=x>=0&&y>=0&&x<=MD.w&&y<=MD.h;
+ if(!meEl||!meEl.isConnected){meEl=document.createElement('span');meEl.className='me';$('mapLab').appendChild(meEl);LB.push([meEl,x,y,0,0,0,2,20])}
+ const it=LB.find(i=>i[0]===meEl);it[1]=x;it[2]=y;
+ $('fsHint').textContent=inside?`Itt vagy (±${Math.round(me.acc)} m)`:'A térkép területén kívül vagy';
+ if(follow&&inside){mv.x=box.clientWidth/2-x*mv.s;mv.y=box.clientHeight/2-y*mv.s;follow=false}
+ apply()}
+$('zMe').onclick=()=>{if(!navigator.geolocation){alertMsg('Ez a böngésző nem ad helyadatot.');return}
+ if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;$('zMe').classList.remove('on');if(meEl)meEl.remove();meEl=null;me=null;map(D[cur]);return}
+ $('zMe').classList.add('on');follow=true;$('fsHint').textContent='Helymeghatározás…';
+ watch=navigator.geolocation.watchPosition(p=>{me={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};showMe()},
+  e=>{$('fsHint').textContent=e.code===1?'Nincs engedély a helyadathoz – Beállítások › Adatvédelem › Helymeghatározás':'Most nincs GPS-jel';},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})};
+function alertMsg(t){$('fsHint').textContent=t}
+const _map=map;map=function(d){_map(d);meEl=null;if(me)showMe()};
+let last='';
+$('gpsBtn').onclick=()=>{const o=$('gpsOut');if(!navigator.geolocation){o.textContent='Ez a böngésző nem ad helyadatot. Használd az Iránytű appot.';return}
+ o.textContent='Helymeghatározás… (szabad ég alatt gyorsabb)';
+ navigator.geolocation.getCurrentPosition(p=>{const c=p.coords;last=`${c.latitude.toFixed(5)}, ${c.longitude.toFixed(5)}`;
+  o.innerHTML=`<b style="font-size:24px">${last}</b><br>pontosság: kb. ${Math.round(c.accuracy)} m${c.altitude!=null?` · magasság: kb. ${Math.round(c.altitude)} m`:''}<br><span style="font-size:14px">Bemondva: „észak ${c.latitude.toFixed(5)}, kelet ${c.longitude.toFixed(5)}”</span>`;$('gpsCopy').style.display=''},
+  e=>{o.textContent=e.code===1?'Nincs engedély: iPhone Beállítások › Adatvédelem › Helymeghatározás – engedélyezd a Safarinak. Addig az Iránytű app alján is ott a koordináta.':'Nem sikerült helyet kapni. Próbáld szabad ég alatt, vagy nézd az Iránytű appban.'},{enableHighAccuracy:true,timeout:30000,maximumAge:10000})};
+$('gpsCopy').onclick=async()=>{try{await navigator.clipboard.writeText(last);$('gpsCopy').textContent='Kimásolva ✓'}catch(e){$('gpsCopy').textContent='A másolás nem sikerült'}};
+function net(){const n=$('net');n.textContent=navigator.onLine?'online':'offline – tárolt adatok';n.className='net'+(navigator.onLine?'':' off')}
+addEventListener('online',net);addEventListener('offline',net);net();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+render();logs();
+const h=location.hash.slice(1);if(h==='vesz'){show('ma');openSos()}else show(h);
+}
+</script>
+</body>
+</html>
